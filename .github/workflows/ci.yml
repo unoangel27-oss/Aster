@@ -1,0 +1,19 @@
+name: Verificacion Aster
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  estructura:
+    name: README y estructura
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar que existe README.md con contenido
+        run: test -s README.md
+      - name: Verificar que existe .gitignore
+        run: test -s .gitignore
